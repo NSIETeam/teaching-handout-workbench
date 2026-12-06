@@ -1,0 +1,17 @@
+{
+  "name": "siyue-jiaoyan-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "教研工作台：纯静态前端（无打包器）。index.html 是唯一模板，build-pages.py 展开成 9 个页面。",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "python3 build-pages.py && python3 build-deploy.py && python3 build-siyue.py",
+    "serve": "python3 -m http.server 8899",
+    "verify": "bash scripts/verify-local.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

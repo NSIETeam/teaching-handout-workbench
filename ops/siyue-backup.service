@@ -1,0 +1,17 @@
+[Unit]
+Description=Siyue annotate server daily backup (drafts, annotations, exports)
+Documentation=file:///opt/siyue-annotate/ops/README.md
+After=local-fs.target
+ConditionPathExists=/opt/siyue-annotate/ops/backup.sh
+
+[Service]
+Type=oneshot
+ExecStart=/opt/siyue-annotate/ops/backup.sh
+# 备份是低优先级活：别和老师白天改稿抢 IO
+Nice=10
+IOSchedulingClass=idle
+# 数据目录里有敏感内容，只写到属主可读的备份里
+UMask=0077
+# 只跑一次，失败就是失败，别无限重启
+Restart=no
+TimeoutStartSec=10min

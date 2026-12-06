@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily 03:20 backup of Siyue annotate data
+Documentation=file:///opt/siyue-annotate/ops/README.md
+
+[Timer]
+OnCalendar=*-*-* 03:20:00
+# 服务器当天 03:20 关机重启后补跑漏掉的那次
+Persistent=true
+Unit=siyue-backup.service
+
+[Install]
+WantedBy=timers.target

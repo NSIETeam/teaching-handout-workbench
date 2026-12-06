@@ -1,0 +1,21 @@
+# ---- 构建产物（每次 build 重新生成，不进版本库）----
+dist/
+dist-siyue/
+
+# ---- 构建/运行期缓存 ----
+.cache/
+.drafts/
+.annotations/
+backups/
+__pycache__/
+
+# ---- 题库大二进制构建产物（build-realbanks.py / build-splitbank.py 生成）----
+js/realbank.p*.js
+js/realbank.js
+assets/splitq/
+assets/splitq2/
+*.bak
+
+# ---- 系统噪音 ----
+.DS_Store
+._*
